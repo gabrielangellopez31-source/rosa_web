@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Te gustaría quedarte a mi lado?</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ffccff, #ffe6f0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      margin: 0;
+      overflow: hidden;
+    }
+    img {
+      width: 280px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 2em;
+      color: #b30059;
+      margin-bottom: 30px;
+      max-width: 90%;
+    }
+    .buttons {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    #yes {
+      background-color: #ff4d88;
+      color: white;
+      margin-bottom: 20px;
+    }
+    #no {
+      background-color: #cccccc;
+      color: #666666;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <!-- Imagen arriba de la pregunta -->
+  <img src="mi_amor.jpg" alt="Mi amor ❤️">
+
+  <h1>¿TE GUSTARÍA QUEDARTE A MI LADO? 💖</h1>
+  <div class="buttons">
+    <button id="yes" onclick="responder()">SIEMPRE 💘</button>
+    <button id="no" onclick="moverBoton()">No 😏</button>
+  </div>
+
+  <script>
+    const botonNo = document.getElementById('no');
+    let moveCount = 0;
+
+    function moverBoton() {
+      const container = document.querySelector('.buttons');
+      const maxX = container.offsetWidth - botonNo.offsetWidth;
+      const maxY = container.offsetHeight - botonNo.offsetHeight;
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY) + 60;
+      botonNo.style.left = `${x}px`;
+      botonNo.style.top = `${y}px`;
+      moveCount++;
+      if (moveCount >= 5) {
+        botonNo.textContent = 'Ya no puedes decir que no 😅';
+      }
+    }
+
+    function responder() {
+      alert('¡Yo también quiero estar contigo SIEMPRE! ❤️');
+      window.location.href = 'https://youtu.be/zJrrMbHPn8Y?si=rdc_uIvUdiPp46jk';
+    }
+
+    window.onload = () => {
+      botonNo.style.left = '0px';
+      botonNo.style.top = '60px';
+    };
+  </script>
+</body>
+</html>
